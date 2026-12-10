@@ -1,5 +1,7 @@
 # %%
 import math
+from typing import ClassVar
+
 from cadbuildr.foundation import (
     show,
     Sketch,
@@ -11,7 +13,7 @@ from cadbuildr.foundation import (
     Line,
     Polygon,
     Lathe,
-    RoundedCornerRectangle,
+    RectangleRounded,
     TFHelper,
     Axis,
 )
@@ -40,11 +42,12 @@ CROSS_PART_HEIGHT = CIRCLES_PART_HEIGHT + PLATE_THICKNESS
 
 class BallBearing626D(Part):
     # Key dimensions of the 626D ball bearing
-    OUTER_DIAMETER = BEARING_DIAMETER  # mm
-    INNER_DIAMETER = BEARING_INNER_DIAMETER  # mm
-    HEIGHT = BEARING_HEIGHT  # mm
+    OUTER_DIAMETER: ClassVar[float] = BEARING_DIAMETER  # mm
+    INNER_DIAMETER: ClassVar[float] = BEARING_INNER_DIAMETER  # mm
+    HEIGHT: ClassVar[float] = BEARING_HEIGHT  # mm
 
     def __init__(self):
+        super().__init__()
         # Create the outer cylinder
         self.create_outer_cylinder()
         # Cut the inner hole
@@ -72,15 +75,15 @@ class BallBearing626D(Part):
 
 class RoundedRectangularPlateWithPins(Part):
     # Key dimensions
-    WIDTH = BASE_WIDTH  # mm
-    LENGTH = BASE_LENGTH  # mm
-    PIN_DIAMETER = 6  # mm  # TODO match with bore of ball bearing
-    LIP_DIAMETER = 8  # mm
-    LIP_HEIGHT = LIP_HEIGHT  # mm
-    PIN_HEIGHT = 6  # mm
-    PIN_DISTANCE = PIN_DISTANCE  # mm
-    FILLET_RADIUS = 5  # mm
-    PLATE_THICKNESS = PLATE_THICKNESS  # mm
+    WIDTH: ClassVar[float] = BASE_WIDTH  # mm
+    LENGTH: ClassVar[float] = BASE_LENGTH  # mm
+    PIN_DIAMETER: ClassVar[float] = 6  # mm  # TODO match with bore of ball bearing
+    LIP_DIAMETER: ClassVar[float] = 8  # mm
+    LIP_HEIGHT: ClassVar[float] = LIP_HEIGHT  # mm
+    PIN_HEIGHT: ClassVar[float] = 6  # mm
+    PIN_DISTANCE: ClassVar[float] = PIN_DISTANCE  # mm
+    FILLET_RADIUS: ClassVar[float] = 5  # mm
+    PLATE_THICKNESS: ClassVar[float] = PLATE_THICKNESS  # mm
 
     def __init__(self):
         super().__init__()
@@ -89,11 +92,11 @@ class RoundedRectangularPlateWithPins(Part):
         self.paint("plywood")
 
     def create_plate(self):
-        # Create the rectangular plate with rounded corners by using RoundedCornerRectangle
+        # Create the rectangular plate with rounded corners by using RectangleRounded
         sketch = Sketch(self.xy())
         center_point = sketch.origin
-        plate = RoundedCornerRectangle.from_center_and_sides(
-            center_point, self.LENGTH, self.WIDTH, self.FILLET_RADIUS
+        plate = RectangleRounded(
+            center=center_point, w=self.LENGTH, h=self.WIDTH, radius=self.FILLET_RADIUS
         )
         extrusion = Extrusion(
             plate, self.PLATE_THICKNESS
@@ -171,13 +174,13 @@ class PlateWithBearingsAssembly(Assembly):
 
 class GenevaDiskAndHoles(Part):
 
-    PART_THICKNESS = 5
-    STEP_HEIGHT = PART_THICKNESS / 2
-    DISK_DIAMETER = DISK_DIAMETER  # mm
-    TOP_CIRCLE_DIAMETER = SLIDING_CIRCLE_DIAMETER
-    CUT_DIAMETER = SLIDING_CIRCLE_DIAMETER
-    CUT_OFFSET = PIN_DISTANCE
-    LIP_HEIGHT = LIP_HEIGHT
+    PART_THICKNESS: ClassVar[float] = 5
+    STEP_HEIGHT: ClassVar[float] = PART_THICKNESS / 2
+    DISK_DIAMETER: ClassVar[float] = DISK_DIAMETER  # mm
+    TOP_CIRCLE_DIAMETER: ClassVar[float] = SLIDING_CIRCLE_DIAMETER
+    CUT_DIAMETER: ClassVar[float] = SLIDING_CIRCLE_DIAMETER
+    CUT_OFFSET: ClassVar[float] = PIN_DISTANCE
+    LIP_HEIGHT: ClassVar[float] = LIP_HEIGHT
 
     def __init__(self):
         super().__init__()
@@ -243,16 +246,17 @@ class GenevaDiskAndHoles(Part):
 
 
 class GenevaDriveCrossSection(Part):
-    WIDTH = SLIDING_CIRCLE_DIAMETER
-    CUT_OFFSET = PIN_DISTANCE
-    CUT_RADIUS = SLIDING_CIRCLE_DIAMETER / 2
-    SLOT_START_OFFSET = PIN_DISTANCE - DISK_DIAMETER / 2
-    CENTER_SLOT_OFFSET = WIDTH / 2
-    SLOT_LENGTH = (CENTER_SLOT_OFFSET - SLOT_START_OFFSET) * 2
-    SLOT_WIDTH = PIN_DIAMETER + 1
-    CROSS_WIDTH = 1 + BEARING_HEIGHT - BEARING_PLATE_OFFSET
+    WIDTH: ClassVar[float] = SLIDING_CIRCLE_DIAMETER
+    CUT_OFFSET: ClassVar[float] = PIN_DISTANCE
+    CUT_RADIUS: ClassVar[float] = SLIDING_CIRCLE_DIAMETER / 2
+    SLOT_START_OFFSET: ClassVar[float] = PIN_DISTANCE - DISK_DIAMETER / 2
+    CENTER_SLOT_OFFSET: ClassVar[float] = WIDTH / 2
+    SLOT_LENGTH: ClassVar[float] = (CENTER_SLOT_OFFSET - SLOT_START_OFFSET) * 2
+    SLOT_WIDTH: ClassVar[float] = PIN_DIAMETER + 1
+    CROSS_WIDTH: ClassVar[float] = 1 + BEARING_HEIGHT - BEARING_PLATE_OFFSET
 
     def __init__(self):
+        super().__init__()
         self.add_base_circle()
         self.cut_4_circles()
         self.cut_pin_slot()
@@ -296,13 +300,7 @@ class GenevaDriveCrossSection(Part):
                 (px + dx_len + dx_width, py + dy_len + dy_width),
             ]
 
-            lines = [
-                Line(Point(sketch, *p1), Point(sketch, *p2))
-                for p1, p2 in zip(points, points[1:])
-            ]
-
-            # slot_shape = RoundedCornerPolygon(lines, 2)
-            slot_shape = Polygon(lines)
+            slot_shape = Polygon.from_points(sketch, [Point(sketch, *p) for p in points])
             slot_extrusion = Extrusion(slot_shape, self.CROSS_WIDTH, cut=True)
             self.add_operation(slot_extrusion)
 
