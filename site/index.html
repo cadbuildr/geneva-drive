@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geneva drive</title>
+<meta name="description" content="A toy Geneva drive written as Python CAD code with CADbuildr Foundation: one turn of the disk moves the cross a quarter turn.">
+<style>
+  :root { color-scheme: light dark; --text: #1a1a1a; --soft: #5c5c5c; --line: #d9d9d9; --page: #ffffff; --panel: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root { --text: #ececec; --soft: #a6a6a6; --line: #3a3a3a; --page: #141414; --panel: #1e1e1e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 1.25rem; margin: 44px 0 10px; }
+  p { margin: 0 0 14px; }
+  .lead { color: var(--soft); font-size: 1.1rem; margin-bottom: 28px; }
+  figure { margin: 0 0 8px; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+  figcaption { color: var(--soft); font-size: 0.9rem; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--soft); font-weight: 600; }
+  td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font: 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Geneva drive</h1>
+  <p class="lead">A toy Geneva drive written as Python CAD code. One full turn of the disk moves the cross a quarter turn, then holds it still.</p>
+
+  <figure>
+    <img src="geneva-drive.png" width="1388" height="1014" alt="The assembly seen from above: a brown four-slot cross on the left and a beige driving disk with two pins on the right, both on a plywood base plate.">
+    <figcaption>The assembly in the CADbuildr viewer: base plate, four-slot cross (brown) and driving disk (beige).</figcaption>
+  </figure>
+
+  <h2>How it works</h2>
+  <p>The driving disk carries a pin near its edge. Once per turn the pin enters a slot of the cross, pushes it through 90°, and leaves. For the rest of the turn the raised circle on the disk sits in one of the four curved cut-outs of the cross, so the cross cannot move. Four slots give four stops per turn of the cross.</p>
+  <p>The two wheels sit 50 mm apart on a plywood base plate. Each one turns on a 626 ball bearing pressed onto a pin of the plate.</p>
+
+  <h2>Parts</h2>
+  <table>
+    <thead><tr><th>Part</th><th>Size</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Base plate with two pins</td><td class="n">100 × 50 × 2 mm</td><td>Rounded corners (5 mm), pins 50 mm apart</td></tr>
+      <tr><td>Driving disk</td><td class="n">⌀ 74.7 mm, 5 mm thick</td><td>Raised locking circle ⌀ 59.8 mm, drive pin ⌀ 4 mm</td></tr>
+      <tr><td>Cross</td><td class="n">⌀ 59.8 mm, 4 mm thick</td><td>Four slots 5 mm wide, four curved cut-outs</td></tr>
+      <tr><td>Ball bearing 626 (× 2)</td><td class="n">19 × 6 × 6 mm</td><td>Outer diameter × bore × height</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px">Every size is a constant at the top of <code>geneva_drive/main_assy.py</code>. The disk diameter follows from the pin distance: <code>2 × 50 / √2 + 4</code>.</p>
+
+  <h2>Open it</h2>
+  <p>The quickest way is the project page on the CADbuildr Hub: <a href="https://hub.cadbuildr.com/projects/cadbuildr/geneva-drive">hub.cadbuildr.com/projects/cadbuildr/geneva-drive</a>.</p>
+  <p>To change it, clone the repository and open the folder in the CADbuildr app. The model needs <a href="https://pypi.org/project/cadbuildr-foundation/">cadbuildr-foundation</a> 0.2.12 or later, and the last line of <code>main_assy.py</code> shows the whole assembly.</p>
+<pre>git clone https://github.com/cadbuildr/geneva-drive</pre>
+
+  <footer>
+    MIT licence. Source: <a href="https://github.com/cadbuildr/geneva-drive">github.com/cadbuildr/geneva-drive</a>. This page is the project's own site, published from its <code>site/</code> folder.
+  </footer>
+</main>
+</body>
+</html>
