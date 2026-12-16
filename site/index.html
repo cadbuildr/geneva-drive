@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geneva drive</title>
-<meta name="description" content="A toy Geneva drive written as Python CAD code with CADbuildr Foundation: one turn of the disk moves the cross a quarter turn.">
+<meta name="description" content="A Geneva drive in Python CAD with CADbuildr Foundation: one turn of the drive wheel moves the star a quarter turn, then holds it still.">
 <style>
   :root { color-scheme: light dark; --text: #1a1a1a; --soft: #5c5c5c; --line: #d9d9d9; --page: #ffffff; --panel: #f5f5f5; }
   @media (prefers-color-scheme: dark) { :root { --text: #ececec; --soft: #a6a6a6; --line: #3a3a3a; --page: #141414; --panel: #1e1e1e; } }
@@ -25,38 +25,48 @@
   pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font: 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
   code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; }
   a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 8px; }
+  .frames figure { margin: 0; }
   footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9rem; }
 </style>
 </head>
 <body>
 <main>
   <h1>Geneva drive</h1>
-  <p class="lead">A toy Geneva drive written as Python CAD code. One full turn of the disk moves the cross a quarter turn, then holds it still.</p>
+  <p class="lead">A Geneva drive written as Python CAD code. One turn of the drive wheel moves the star a quarter turn, then holds it still.</p>
 
   <figure>
-    <img src="geneva-drive.png" width="1388" height="1014" alt="The assembly seen from above: a brown four-slot cross on the left and a beige driving disk with two pins on the right, both on a plywood base plate.">
-    <figcaption>The assembly in the CADbuildr viewer: base plate, four-slot cross (brown) and driving disk (beige).</figcaption>
+    <img src="geneva-drive.png" width="1300" height="867" alt="The drive seen from above at an angle: the pin of the beige drive wheel entering a slot of the brown four-slot star, both on a plywood base plate.">
+    <figcaption>The assembly in CADbuildr Prototype, with the pin just entering a slot.</figcaption>
   </figure>
 
   <h2>How it works</h2>
-  <p>The driving disk carries a pin near its edge. Once per turn the pin enters a slot of the cross, pushes it through 90°, and leaves. For the rest of the turn the raised circle on the disk sits in one of the four curved cut-outs of the cross, so the cross cannot move. Four slots give four stops per turn of the cross.</p>
-  <p>The two wheels sit 50 mm apart on a plywood base plate. Each one turns on a 626 ball bearing pressed onto a pin of the plate.</p>
+  <p>The drive wheel carries a pin on a circle of radius 50&nbsp;/&nbsp;√2&nbsp;mm. Once per turn the pin enters a slot of the star radially, turns it a quarter turn and leaves radially, so the star starts and stops without a jolt. For the other 270° of the turn the drive wheel's raised locking circle sits in one of the star's four concave flanks, so the star cannot move.</p>
+  <div class="frames">
+    <figure><img src="motion/1-drive-000-locked.png" width="760" height="520" alt="Top view, drive at 0 degrees: the locking circle holds the star."><figcaption>Drive 0°: locked</figcaption></figure>
+    <figure><img src="motion/2-drive-250-pin-enters.png" width="760" height="520" alt="Top view, drive at 250 degrees: the pin is in a slot and the star has started to turn."><figcaption>Drive 250°: the pin is in a slot</figcaption></figure>
+    <figure><img src="motion/3-drive-270-mid-index.png" width="820" height="520" alt="Top view, drive at 270 degrees: the pin is deepest in the slot, the star has turned 45 degrees."><figcaption>Drive 270°: half an index</figcaption></figure>
+    <figure><img src="motion/4-drive-330-locked-again.png" width="760" height="520" alt="Top view, drive at 330 degrees: the pin has left and the star is locked a quarter turn on."><figcaption>Drive 330°: locked again</figcaption></figure>
+  </div>
+
+  <h2>How it is modelled</h2>
+  <p>Each part is drawn in its own frame and carries named anchors (bearing seats, wheel axes). The bearings are fixed to the plate with rigid joints and each wheel turns on a revolute joint, so <code>GenevaDrive(drive_angle_deg=270)</code> turns the drive wheel and puts the star where the Geneva law says.</p>
 
   <h2>Parts</h2>
   <table>
     <thead><tr><th>Part</th><th>Size</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td>Base plate with two pins</td><td class="n">100 × 50 × 2 mm</td><td>Rounded corners (5 mm), pins 50 mm apart</td></tr>
-      <tr><td>Driving disk</td><td class="n">⌀ 74.7 mm, 5 mm thick</td><td>Raised locking circle ⌀ 59.8 mm, drive pin ⌀ 4 mm</td></tr>
-      <tr><td>Cross</td><td class="n">⌀ 59.8 mm, 4 mm thick</td><td>Four slots 5 mm wide, four curved cut-outs</td></tr>
-      <tr><td>Ball bearing 626 (× 2)</td><td class="n">19 × 6 × 6 mm</td><td>Outer diameter × bore × height</td></tr>
+      <tr><td>Base plate</td><td class="n">100 × 50 × 2 mm</td><td>Corners rounded 5 mm, two stepped pins 50 mm apart</td></tr>
+      <tr><td>Drive wheel</td><td class="n">⌀ 74.7 × 5 mm</td><td>Locking circle ⌀ 59.3 mm, drive pin ⌀ 4 mm, crank knob</td></tr>
+      <tr><td>Star wheel</td><td class="n">⌀ 59.8 × 4 mm</td><td>Four slots 5 mm wide, four concave flanks</td></tr>
+      <tr><td>626 ball bearing × 2</td><td class="n">19 × 6 × 6 mm</td><td>Bought, pressed into each wheel</td></tr>
     </tbody>
   </table>
-  <p style="margin-top:14px">Every size is a constant at the top of <code>geneva_drive/main_assy.py</code>. The disk diameter follows from the pin distance: <code>2 × 50 / √2 + 4</code>.</p>
+  <p style="margin-top:14px">Every dimension is in <code>geneva_drive/dimensions.py</code>.</p>
 
   <h2>Open it</h2>
-  <p>The quickest way is the project page on the CADbuildr Hub: <a href="https://hub.cadbuildr.com/projects/cadbuildr/geneva-drive">hub.cadbuildr.com/projects/cadbuildr/geneva-drive</a>.</p>
-  <p>To change it, clone the repository and open the folder in the CADbuildr app. The model needs <a href="https://pypi.org/project/cadbuildr-foundation/">cadbuildr-foundation</a> 0.2.12 or later, and the last line of <code>main_assy.py</code> shows the whole assembly.</p>
+  <p>See it on the CADbuildr Hub: <a href="https://hub.cadbuildr.com/projects/cadbuildr/geneva-drive">hub.cadbuildr.com/projects/cadbuildr/geneva-drive</a>.</p>
+  <p>To change it, clone the repository, open the folder in <a href="https://cadbuildr.com/downloads">CADbuildr Prototype</a> and press Play on <code>geneva_drive/main_assy.py</code>. It needs <a href="https://pypi.org/project/cadbuildr-foundation/">cadbuildr-foundation</a> 0.4.2 or later.</p>
 <pre>git clone https://github.com/cadbuildr/geneva-drive</pre>
 
   <footer>
