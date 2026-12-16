@@ -6,9 +6,9 @@
 # the site workflow builds the same files into the site's models.
 models:
   assembly: { title: Drive, file: views/assembly.py, description: "Pin entering a slot, drive wheel at 250 degrees" }
-  mid-index: { title: Half an index, file: views/mid_index.py, description: "Pin deepest in the slot, star turned 45 degrees" }
-  star-wheel: { title: Star wheel, file: views/star_wheel.py, description: Four slots and four concave locking flanks }
-  drive-wheel: { title: Drive wheel, file: views/drive_wheel.py, description: "Locking circle, relief, drive pin and crank knob" }
+  mid_index: { title: Half an index, file: views/mid_index.py, description: "Pin deepest in the slot, star turned 45 degrees" }
+  star_wheel: { title: Star wheel, file: views/star_wheel.py, description: Four slots and four concave locking flanks }
+  drive_wheel: { title: Drive wheel, file: views/drive_wheel.py, description: "Locking circle, relief, drive pin and crank knob" }
 
 tables:
   bom:
