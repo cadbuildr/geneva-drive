@@ -5,7 +5,7 @@ title: Geneva drive
 beats:
   - orbit: { turns: 0.5, from: iso }
     title: Intermittent motion
-    caption: One turn of the drive wheel moves the star a quarter turn, then holds it still.
+    caption: "#how-it-works"
   - focus: { parts: [drive_wheel], from: top, zoom: 1.4 }
     title: The drive wheel
     caption: Its pin enters a slot of the star radially and turns it; the raised locking circle holds the star between moves.
