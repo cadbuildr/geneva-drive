@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geneva drive</title>
+<meta name="description" content="A Geneva drive in Python CAD with CADbuildr Foundation: one turn of the drive wheel moves the star a quarter turn, then holds it still.">
+<style>
+  :root { color-scheme: light dark; --text: #1a1a1a; --soft: #5c5c5c; --line: #d9d9d9; --page: #ffffff; --panel: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root { --text: #ececec; --soft: #a6a6a6; --line: #3a3a3a; --page: #141414; --panel: #1e1e1e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 1.25rem; margin: 44px 0 10px; }
+  p { margin: 0 0 14px; }
+  .lead { color: var(--soft); font-size: 1.1rem; margin-bottom: 28px; }
+  figure { margin: 0 0 8px; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+  figcaption { color: var(--soft); font-size: 0.9rem; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--soft); font-weight: 600; }
+  td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font: 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 8px; }
+  .frames figure { margin: 0; }
+  .models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 8px; }
+  .models figure { margin: 0; }
+  .models figcaption a { margin-right: 10px; }
+  @media (max-width: 520px) { .frames, .models { grid-template-columns: minmax(0, 1fr); } }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Geneva drive</h1>
+  <p class="lead">A Geneva drive written as Python CAD code. One turn of the drive wheel moves the star a quarter turn, then holds it still.</p>
+
+  <figure>
+    <img src="geneva-drive.png" width="1300" height="867" alt="The drive seen from above at an angle: the pin of the beige drive wheel entering a slot of the brown four-slot star, both on a plywood base plate.">
+    <figcaption>The assembly in CADbuildr Prototype, with the pin just entering a slot.</figcaption>
+  </figure>
+
+  <h2>How it works</h2>
+  <p>The drive wheel carries a pin on a circle of radius 50&nbsp;/&nbsp;√2&nbsp;mm. Once per turn the pin enters a slot of the star radially, turns it a quarter turn and leaves radially, so the star starts and stops without a jolt. For the other 270° of the turn the drive wheel's raised locking circle sits in one of the star's four concave flanks, so the star cannot move.</p>
+  <div class="frames">
+    <figure><img src="motion/1-drive-000-locked.png" width="760" height="520" alt="Top view, drive at 0 degrees: the locking circle holds the star."><figcaption>Drive 0°: locked</figcaption></figure>
+    <figure><img src="motion/2-drive-250-pin-enters.png" width="760" height="520" alt="Top view, drive at 250 degrees: the pin is in a slot and the star has started to turn."><figcaption>Drive 250°: the pin is in a slot</figcaption></figure>
+    <figure><img src="motion/3-drive-270-mid-index.png" width="820" height="520" alt="Top view, drive at 270 degrees: the pin is deepest in the slot, the star has turned 45 degrees."><figcaption>Drive 270°: half an index</figcaption></figure>
+    <figure><img src="motion/4-drive-330-locked-again.png" width="760" height="520" alt="Top view, drive at 330 degrees: the pin has left and the star is locked a quarter turn on."><figcaption>Drive 330°: locked again</figcaption></figure>
+  </div>
+
+  <h2>How it is modelled</h2>
+  <p>Each part is drawn in its own frame and carries named anchors (bearing seats, wheel axes). The bearings are fixed to the plate with rigid joints and each wheel turns on a revolute joint, so <code>GenevaDrive(drive_angle_deg=270)</code> turns the drive wheel and puts the star where the Geneva law says.</p>
+
+  <h2>Parts</h2>
+  <table>
+    <thead><tr><th>Part</th><th>Size</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Base plate</td><td class="n">100 × 50 × 2 mm</td><td>Corners rounded 5 mm, two stepped pins 50 mm apart</td></tr>
+      <tr><td>Drive wheel</td><td class="n">⌀ 74.7 × 5 mm</td><td>Locking circle ⌀ 59.3 mm, drive pin ⌀ 4 mm, crank knob</td></tr>
+      <tr><td>Star wheel</td><td class="n">⌀ 59.8 × 4 mm</td><td>Four slots 5 mm wide, four concave flanks</td></tr>
+      <tr><td>626 ball bearing × 2</td><td class="n">19 × 6 × 6 mm</td><td>Bought, pressed into each wheel</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px">Every dimension is in <code>geneva_drive/dimensions.py</code>.</p>
+
+  <h2>Models</h2>
+  <p>Each view below is built from the code at the published commit by <code>cadbuildr artifact build</code>, meshed with the IronStream kernel. Download the GLB or the STEP files to open it in another tool.</p>
+  <div class="models" id="models"><p>Loading the built models…</p></div>
+  <p id="models-meta" style="color:var(--soft);font-size:0.9rem"></p>
+
+  <h2>Open it</h2>
+  <p>See it on the CADbuildr Hub: <a href="https://hub.cadbuildr.com/projects/cadbuildr/geneva-drive">hub.cadbuildr.com/projects/cadbuildr/geneva-drive</a>.</p>
+  <p>To change it, clone the repository, open the folder in <a href="https://cadbuildr.com/downloads">CADbuildr Prototype</a> and press Play on <code>geneva_drive/main_assy.py</code>. It needs <a href="https://pypi.org/project/cadbuildr-foundation/">cadbuildr-foundation</a> 0.4.2 or later.</p>
+<pre>git clone https://github.com/cadbuildr/geneva-drive</pre>
+
+  <footer>
+    MIT licence. Source: <a href="https://github.com/cadbuildr/geneva-drive">github.com/cadbuildr/geneva-drive</a>. This page is the project's own site: <code>site/</code> plus the models, built by <code>.github/workflows/site.yml</code>.
+  </footer>
+</main>
+<script>
+  // The models list comes from cadbuildr/manifest.json (manifest v1),
+  // written by `cadbuildr artifact build` in .github/workflows/site.yml.
+  (async () => {
+    const box = document.getElementById("models");
+    try {
+      const res = await fetch("cadbuildr/manifest.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      const m = await res.json();
+      box.replaceChildren(...m.entries.map((e) => {
+        const fig = document.createElement("figure");
+        const a = e.artifacts || {};
+        const url = (x) => new URL(x.url, res.url).href;
+        if (a.thumbnail) {
+          const img = document.createElement("img");
+          img.src = url(a.thumbnail); img.alt = e.title + ", built from " + e.source;
+          img.width = a.thumbnail.width || 800; img.height = a.thumbnail.height || 600; img.loading = "lazy";
+          fig.append(img);
+        }
+        const cap = document.createElement("figcaption");
+        const name = document.createElement("strong"); name.textContent = e.title;
+        cap.append(name, document.createElement("br"));
+        for (const [key, label] of [["glb", "GLB"], ["step", "STEP"]]) {
+          if (!a[key]) continue;
+          const link = document.createElement("a"); link.href = url(a[key]); link.textContent = label; link.download = "";
+          cap.append(link);
+        }
+        const src = document.createElement("code"); src.textContent = e.source; cap.append(src);
+        fig.append(cap);
+        return fig;
+      }));
+      const k = m.entries[0] || {};
+      document.getElementById("models-meta").textContent =
+        `Built ${m.builtAt.slice(0, 10)} from commit ${String(m.commit || "").slice(0, 7)}, foundation ${m.foundation}, kernel ${k.kernel} ${k.kernelVersion}.`;
+    } catch (err) {
+      box.innerHTML = "<p>The built models are not available on this copy of the page.</p>";
+    }
+  })();
+</script>
+</body>
+</html>
