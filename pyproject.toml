@@ -1,18 +1,40 @@
-[tool.poetry]
-name = "geneva_drive"
-version = "0.1.0"
-description = "Toy model of the Geneva Drive"
-packages = [{include = "geneva_drive"}]
+[project]
+name = "geneva-drive"
+version = "0.2.0"
+description = "A Geneva drive in Python CAD: one turn of the drive wheel moves the star a quarter turn, then holds it still."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "CADbuildr" }]
+dependencies = ["cadbuildr-foundation>=0.4.2,<0.5"]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-cadbuildr-foundation = "^0.2.12"
+[project.optional-dependencies]
+test = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["geneva_drive"]
 
 [tool.cadbuildr]
 logo = "logo.png"
 
+# Read by the in-browser runtime (micropip); mirrors [project].dependencies.
 [tool.cadbuildr.dependencies]
-cadbuildr-foundation = "^0.2.12"
+cadbuildr-foundation = ">=0.4.2,<0.5"
 
+[tool.cadbuildr.hub]
+description = "A Geneva drive in Python CAD: one turn of the drive wheel moves the star a quarter turn, then holds it still."
+preview = "preview.png"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "One index, step by step"
+path = "site/motion/"
+description = "Top view at four drive-wheel angles: locked, pin entering, mid-index, locked again a quarter turn on"
+
+# The site in site/ is published as it is at
+# https://cadbuildr--geneva-drive.cadbuildr.io by the CADbuildr site host.
 [tool.cadbuildr.project.site]
 dir = "site"

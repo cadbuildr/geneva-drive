@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.cadbuildr_code/
+.cadbuildr/
+out/
+.pytest_cache/
+dist/
