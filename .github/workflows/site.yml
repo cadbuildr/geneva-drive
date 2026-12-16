@@ -30,7 +30,7 @@ jobs:
           uv pip install --python .site-venv/bin/python .
           uv tool install --python 3.12 "cadbuildr-cli[mcp]==0.3.1"
           cadbuildr mcp --install-browser
-          cadbuildr artifact build views/*.py -o site/cadbuildr --python .site-venv/bin/python
+          cadbuildr artifact build views/assembly.py views/mid_index.py views/star_wheel.py views/drive_wheel.py -o site/cadbuildr --python .site-venv/bin/python
       - name: Push the site to gh-pages
         working-directory: site
         env:
