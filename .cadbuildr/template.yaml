@@ -1,0 +1,25 @@
+# How this project's Hub page is set up (docs: project templates).
+# The template is picked in pyproject.toml: hardware-project, which adds the
+# Requirements and BOM views (requirements/requirements.csv, bom/bom.csv).
+
+# The 3D views, whole drive first. Each file builds the model and calls show();
+# the site workflow builds the same files into the site's models.
+models:
+  assembly: { title: Drive, file: views/assembly.py, description: "Pin entering a slot, drive wheel at 250 degrees" }
+  mid-index: { title: Half an index, file: views/mid_index.py, description: "Pin deepest in the slot, star turned 45 degrees" }
+  star-wheel: { title: Star wheel, file: views/star_wheel.py, description: Four slots and four concave locking flanks }
+  drive-wheel: { title: Drive wheel, file: views/drive_wheel.py, description: "Locking circle, relief, drive pin and crank knob" }
+
+tables:
+  bom:
+    column_labels:
+      make: Make
+      material: Material
+
+guidance: |
+  Every dimension is in geneva_drive/dimensions.py; parts in
+  geneva_drive/parts.py; the motion law in geneva_drive/kinematics.py.
+  Wheels turn on revolute joints at the plate's anchors: set the drive
+  angle with GenevaDrive(drive_angle_deg=...), never by moving parts.
+  After a design change run `python bom/make_bom.py` and commit bom/bom.csv,
+  and keep requirements/requirements.csv in step with the values it cites.

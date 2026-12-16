@@ -1,0 +1,10 @@
+id,statement,rationale,parent,method,category
+GEN-001,The drive shall turn a continuous input rotation into intermittent output steps of one quarter turn.,Top-level need: a teaching model of an indexing mechanism with four stops per output turn.,,demonstration,functional
+GEN-002,Each full turn of the drive wheel shall advance the star by 90 degrees.,Four slots: 360 / 4. tests/test_geneva.py::test_one_drive_turn_indexes_one_slot.,GEN-001,test,performance
+GEN-003,The star shall be held still for 270 +/- 1 degrees of each drive turn.,"The pin is engaged for 180 - 360/4 = 90 degrees; the locking circle holds the star for the rest. tests/test_geneva.py::test_star_is_locked_for_three_quarters_of_a_turn.",GEN-001,test,performance
+GEN-004,The star shall move less than 1 degree during the first 1 degree of drive rotation after the pin enters a slot.,Radial entry (pin radius = centre distance / sqrt 2) starts the star from rest without a shock. tests/test_geneva.py::test_star_moves_smoothly_at_entry.,GEN-002,test,performance
+GEN-005,The slot width shall exceed the drive pin diameter by 1.0 mm.,0.5 mm running clearance per side for FDM-printed wheels. SLOT_WIDTH = DRIVE_PIN_DIAMETER + 1.0.,GEN-002,inspection,interface
+GEN-006,The gap between the locking circle and the star shall be 0.5 mm.,Running clearance for FDM parts; zero gap jams and a large gap lets the star rattle while locked. LOCKING_CLEARANCE.,GEN-003,inspection,interface
+GEN-007,Each wheel shall turn on a 626 ball bearing (6 x 19 x 6 mm).,"A bought bearing gives a smooth, repeatable axis that a printed pin cannot.",GEN-001,inspection,interface
+GEN-008,The base plate shall be no larger than 100 x 50 mm.,"Fits a desk and a small printer bed; the 50 mm centre distance sets the length.",GEN-001,inspection,constraint
+GEN-009,The wheels shall be positioned by joints on the base plate's anchors.,"Lets a viewer turn the drive and a script set its angle; tests/test_geneva.py::test_assembly_is_jointed_not_placed_by_hand.",GEN-001,test,interface
