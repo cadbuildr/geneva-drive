@@ -27,6 +27,10 @@
   a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 8px; }
   .frames figure { margin: 0; }
+  .models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 8px; }
+  .models figure { margin: 0; }
+  .models figcaption a { margin-right: 10px; }
+  @media (max-width: 520px) { .frames, .models { grid-template-columns: minmax(0, 1fr); } }
   footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9rem; }
 </style>
 </head>
@@ -64,14 +68,58 @@
   </table>
   <p style="margin-top:14px">Every dimension is in <code>geneva_drive/dimensions.py</code>.</p>
 
+  <h2>Models</h2>
+  <p>Each view below is built from the code at the published commit by <code>cadbuildr artifact build</code>, meshed with the IronStream kernel. Download the GLB or the STEP files to open it in another tool.</p>
+  <div class="models" id="models"><p>Loading the built models…</p></div>
+  <p id="models-meta" style="color:var(--soft);font-size:0.9rem"></p>
+
   <h2>Open it</h2>
   <p>See it on the CADbuildr Hub: <a href="https://hub.cadbuildr.com/projects/cadbuildr/geneva-drive">hub.cadbuildr.com/projects/cadbuildr/geneva-drive</a>.</p>
   <p>To change it, clone the repository, open the folder in <a href="https://cadbuildr.com/downloads">CADbuildr Prototype</a> and press Play on <code>geneva_drive/main_assy.py</code>. It needs <a href="https://pypi.org/project/cadbuildr-foundation/">cadbuildr-foundation</a> 0.4.2 or later.</p>
 <pre>git clone https://github.com/cadbuildr/geneva-drive</pre>
 
   <footer>
-    MIT licence. Source: <a href="https://github.com/cadbuildr/geneva-drive">github.com/cadbuildr/geneva-drive</a>. This page is the project's own site, published from its <code>site/</code> folder.
+    MIT licence. Source: <a href="https://github.com/cadbuildr/geneva-drive">github.com/cadbuildr/geneva-drive</a>. This page is the project's own site: <code>site/</code> plus the models, built by <code>.github/workflows/site.yml</code>.
   </footer>
 </main>
+<script>
+  // The models list comes from cadbuildr/manifest.json (manifest v1),
+  // written by `cadbuildr artifact build` in .github/workflows/site.yml.
+  (async () => {
+    const box = document.getElementById("models");
+    try {
+      const res = await fetch("cadbuildr/manifest.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      const m = await res.json();
+      box.replaceChildren(...m.entries.map((e) => {
+        const fig = document.createElement("figure");
+        const a = e.artifacts || {};
+        const url = (x) => new URL(x.url, res.url).href;
+        if (a.thumbnail) {
+          const img = document.createElement("img");
+          img.src = url(a.thumbnail); img.alt = e.title + ", built from " + e.source;
+          img.width = a.thumbnail.width || 800; img.height = a.thumbnail.height || 600; img.loading = "lazy";
+          fig.append(img);
+        }
+        const cap = document.createElement("figcaption");
+        const name = document.createElement("strong"); name.textContent = e.title;
+        cap.append(name, document.createElement("br"));
+        for (const [key, label] of [["glb", "GLB"], ["step", "STEP"]]) {
+          if (!a[key]) continue;
+          const link = document.createElement("a"); link.href = url(a[key]); link.textContent = label; link.download = "";
+          cap.append(link);
+        }
+        const src = document.createElement("code"); src.textContent = e.source; cap.append(src);
+        fig.append(cap);
+        return fig;
+      }));
+      const k = m.entries[0] || {};
+      document.getElementById("models-meta").textContent =
+        `Built ${m.builtAt.slice(0, 10)} from commit ${String(m.commit || "").slice(0, 7)}, foundation ${m.foundation}, kernel ${k.kernel} ${k.kernelVersion}.`;
+    } catch (err) {
+      box.innerHTML = "<p>The built models are not available on this copy of the page.</p>";
+    }
+  })();
+</script>
 </body>
 </html>

@@ -34,7 +34,12 @@ title = "One index, step by step"
 path = "site/motion/"
 description = "Top view at four drive-wheel angles: locked, pin entering, mid-index, locked again a quarter turn on"
 
-# The site in site/ is published as it is at
-# https://cadbuildr--geneva-drive.cadbuildr.io by the CADbuildr site host.
+[tool.cadbuildr.project]
+template = "hardware-project"
+
+# .github/workflows/site.yml builds site/ with the models and pushes it to
+# gh-pages; the CADbuildr site host publishes that branch at
+# https://cadbuildr--geneva-drive.cadbuildr.io
 [tool.cadbuildr.project.site]
-dir = "site"
+dir = "."
+branch = "gh-pages"

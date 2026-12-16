@@ -1,0 +1,5 @@
+find_number,part_number,description,quantity,unit,make,material,vendor_part_number,notes
+1,GEN-100,"PLATE, BASE, 100 X 50 X 2, TWO STEPPED PINS",1,ea,print,PLA,,
+2,GEN-200,"WHEEL, DRIVE, 74.7 DIA, PIN AND CRANK KNOB",1,ea,print,PLA,,
+3,GEN-300,"WHEEL, STAR, 4 SLOT, 59.8 DIA",1,ea,print,PLA,,
+4,GEN-900,"BEARING, BALL, DEEP GROOVE, 6 X 19 X 6",2,ea,buy,,626-2Z,ISO 15 size 626; modelled as a plain ring
