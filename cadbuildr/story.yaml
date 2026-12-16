@@ -1,0 +1,17 @@
+# Scroll tour of the Geneva drive on the Hub and cadbuildr.io. Beats name parts, never coordinates.
+version: 1
+entry: assembly
+title: Geneva drive
+beats:
+  - orbit: { turns: 0.5, from: iso }
+    title: Intermittent motion
+    caption: One turn of the drive wheel moves the star a quarter turn, then holds it still.
+  - focus: { parts: [drive_wheel], from: top, zoom: 1.4 }
+    title: The drive wheel
+    caption: Its pin enters a slot of the star radially and turns it; the raised locking circle holds the star between moves.
+  - focus: { parts: [star_wheel], from: top, zoom: 1.4 }
+    title: The star wheel
+    caption: Four slots, so four stops per turn of the star.
+  - explode: { from: iso, distance: 1.2 }
+    title: The parts
+    caption: Base plate, two 626 bearings, the drive wheel and the star.
