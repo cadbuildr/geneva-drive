@@ -1,17 +1,23 @@
 # Scroll tour of the Geneva drive on the Hub and cadbuildr.io. Beats name parts, never coordinates.
+# The play keys follow geneva_drive.kinematics (tests/test_story.py checks them).
 version: 1
 entry: assembly
-title: Geneva drive
+title: "Geneva drive"
+formats: [hero, square, gif]
 beats:
-  - orbit: { turns: 0.5, from: iso }
-    title: Intermittent motion
+  - orbit: { turns: 0.25, from: iso }
     caption: "#how-it-works"
+    title: "Intermittent motion"
+  - play: { keys: [{ t: 0, pose: { drive_wheel: 250, star_wheel: -9.217 } }, { t: 0.0208, pose: { drive_wheel: 257.5, star_wheel: -18.699 } }, { t: 0.0417, pose: { drive_wheel: 265, star_wheel: -33.223 } }, { t: 0.0625, pose: { drive_wheel: 272.5, star_wheel: -50.998 } }, { t: 0.0833, pose: { drive_wheel: 280, star_wheel: -67.018 } }, { t: 0.1042, pose: { drive_wheel: 287.5, star_wheel: -78.145 } }, { t: 0.125, pose: { drive_wheel: 295, star_wheel: -84.763 } }, { t: 0.1458, pose: { drive_wheel: 302.5, star_wheel: -88.267 } }, { t: 0.1667, pose: { drive_wheel: 310, star_wheel: -89.761 } }, { t: 0.1875, pose: { drive_wheel: 317.5, star_wheel: -90 } }, { t: 0.9375, pose: { drive_wheel: 587.5, star_wheel: -90.057 } }, { t: 0.9583, pose: { drive_wheel: 595, star_wheel: -91.053 } }, { t: 0.9792, pose: { drive_wheel: 602.5, star_wheel: -93.787 } }, { t: 1, pose: { drive_wheel: 610, star_wheel: -99.217 } }], from: top }
+    caption: "The pin enters a slot and turns the star a quarter; the locking circle then holds it still."
+    title: "One turn of the drive"
+    duration: 3
   - focus: { parts: [drive_wheel], from: top, zoom: 1.4 }
-    title: The drive wheel
-    caption: Its pin enters a slot of the star radially and turns it; the raised locking circle holds the star between moves.
+    caption: "Its pin enters a slot of the star radially and turns it; the raised locking circle holds the star between moves."
+    title: "The drive wheel"
   - focus: { parts: [star_wheel], from: top, zoom: 1.4 }
-    title: The star wheel
-    caption: Four slots, so four stops per turn of the star.
-  - explode: { from: iso, distance: 1.2 }
-    title: The parts
-    caption: Base plate, two 626 bearings, the drive wheel and the star.
+    caption: "Four slots, so four stops per turn of the star."
+    title: "The star wheel"
+  - explode: { distance: 1.2, from: iso }
+    caption: "Base plate, two 626 bearings, the drive wheel and the star."
+    title: "The parts"
