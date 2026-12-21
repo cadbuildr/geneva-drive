@@ -32,6 +32,8 @@
   .models figcaption a { margin-right: 10px; }
   @media (max-width: 520px) { .frames, .models { grid-template-columns: minmax(0, 1fr); } }
   footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9rem; }
+  video.story-clip { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 10px; }
+  video.story-clip[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -41,6 +43,8 @@
 
   <figure>
     <img src="geneva-drive.png" width="1300" height="867" alt="The drive seen from above at an angle: the pin of the beige drive wheel entering a slot of the brown four-slot star, both on a plywood base plate.">
+    <!-- The Hub's story clip (cadbuildr/story.yaml, rendered at every push); the picture stays until it plays. -->
+    <video class="story-clip" hidden muted loop playsinline preload="none" width="1280" height="720" aria-label="Geneva drive story: one turn of the drive turns the star a quarter" data-src="https://hub.cadbuildr.com/api/v1/projects/clip/cadbuildr/geneva-drive?k=hero&amp;f=loop"></video>
     <figcaption>The assembly in CADbuildr Prototype, with the pin just entering a slot.</figcaption>
   </figure>
 
@@ -119,6 +123,21 @@
     } catch (err) {
       box.innerHTML = "<p>The built models are not available on this copy of the page.</p>";
     }
+  })();
+</script>
+<script>
+  // Story clip (cadbuildr/sdk-react's CadbuildrStoryClip, without React): play the
+  // Hub's clip in place of the picture; keep the picture under reduced motion or with no clip.
+  (() => {
+    const video = document.querySelector("video.story-clip");
+    if (!video || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const img = video.previousElementSibling;
+    video.addEventListener("loadeddata", () => { video.hidden = false; if (img) img.style.display = "none";
+      const caption = video.parentElement.querySelector("figcaption");
+      if (caption) caption.textContent = "The project story, rendered by the CADbuildr Hub from cadbuildr/story.yaml at every push.";
+      video.play().catch(() => {}); }, { once: true });
+    video.src = video.dataset.src;
+    video.load();
   })();
 </script>
 </body>
