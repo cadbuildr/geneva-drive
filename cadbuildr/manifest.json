@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "project": "cadbuildr/geneva-drive",
+  "commit": "93604aaabdda335be4e6d9d68a81274be90cfac1",
+  "builtAt": "2026-12-21T20:45:01Z",
+  "foundation": "0.4.2",
+  "renderer": "d41db9e1cc78",
+  "default": "assembly",
+  "entries": [
+    {
+      "id": "assembly",
+      "title": "Assembly",
+      "source": "views/assembly.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:d471263f9540edf0edea27b44f255599c95ce58945db9c910c781c0d5c7f68b5",
+      "parts": 5,
+      "triangles": 6232,
+      "artifacts": {
+        "mesh": {
+          "url": "assembly/mesh.json",
+          "format": "kernel-json",
+          "bytes": 335887,
+          "sha256": "caf1029e11c99db966afc842f82a8b036240448a3d2c2f5b89c806159a6b7861"
+        },
+        "glb": {
+          "url": "assembly/model.glb",
+          "bytes": 228336,
+          "sha256": "1a121e45fe51532e3c6da144bbe8582ae23e164dd178a0430b52cdc24d6f4b11"
+        },
+        "dag": {
+          "url": "assembly/dag.json",
+          "bytes": 81114,
+          "sha256": "fd7d54e9670e6644a6d43dcc8d8e142f91320bbcf8624abf83f2298729e6363e"
+        },
+        "thumbnail": {
+          "url": "assembly/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 36844,
+          "sha256": "6da4ff0b0575b5edebd1248aad3168c78dd654c494e50823b8d525862f9c99e5"
+        },
+        "step": {
+          "url": "assembly/step.zip",
+          "files": 5,
+          "bytes": 42089,
+          "sha256": "0bd5b24c8ce83760a1f6c6558aedcd88ba882415c6142431fe9d96f4218b3294"
+        }
+      }
+    },
+    {
+      "id": "mid_index",
+      "title": "Mid index",
+      "source": "views/mid_index.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:42289c030be50c0e5083c807a7b8255d46ad0589a8fd7defdf035e9883bca487",
+      "parts": 5,
+      "triangles": 6232,
+      "artifacts": {
+        "mesh": {
+          "url": "mid_index/mesh.json",
+          "format": "kernel-json",
+          "bytes": 335861,
+          "sha256": "e85b1c0f6865c136d85dd272b02a0374cc0fd2690a890848f954c217be8c8686"
+        },
+        "glb": {
+          "url": "mid_index/model.glb",
+          "bytes": 228312,
+          "sha256": "fc8b6ccd62b5668083c86d7d852e13070cff629d196bf48743946a08c6767470"
+        },
+        "dag": {
+          "url": "mid_index/dag.json",
+          "bytes": 81117,
+          "sha256": "a023aa45f4c95b9216a2956892eeff7fdf5f9789d51700e36b25ea69875ac26f"
+        },
+        "thumbnail": {
+          "url": "mid_index/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 37503,
+          "sha256": "a2179da97766dfa1adb6d021155c6440604a07b5e572333c41548e204c91e360"
+        },
+        "step": {
+          "url": "mid_index/step.zip",
+          "files": 5,
+          "bytes": 41496,
+          "sha256": "0d12eabaca9c3705a30b83bc9917444344adf67b141930f9378fce14f41d3ac8"
+        }
+      }
+    },
+    {
+      "id": "star_wheel",
+      "title": "Star wheel",
+      "source": "views/star_wheel.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:8446509955fa33421773e3818a488913c46f147d7edf55b39a42cb2f321bf881",
+      "parts": 1,
+      "triangles": 588,
+      "artifacts": {
+        "mesh": {
+          "url": "star_wheel/mesh.json",
+          "format": "kernel-json",
+          "bytes": 42215,
+          "sha256": "c82a202dc8298711ce9b0c0ac3dbd700fbfb57602342f86001cc330605f83985"
+        },
+        "glb": {
+          "url": "star_wheel/model.glb",
+          "bytes": 29056,
+          "sha256": "180c1c00eba01f5605e7f20ad7bc684ada0b937cc2b41db2e42da08ec1bd255f"
+        },
+        "dag": {
+          "url": "star_wheel/dag.json",
+          "bytes": 30973,
+          "sha256": "c58e0e7a0ffed2734773c3ba620f4fe56bab6f51a8459092ae5c17bcc0cea3ae"
+        },
+        "thumbnail": {
+          "url": "star_wheel/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 30915,
+          "sha256": "ff69b19b24b585b3128b4b8b2ded76e8ccf923c670a7aa46d502b9b69c643cbf"
+        },
+        "step": {
+          "url": "star_wheel/step.zip",
+          "files": 1,
+          "bytes": 8320,
+          "sha256": "6640e014794dbde8afa2e2162d637778edcf03f0d4251b1d782760ed387f081e"
+        }
+      }
+    },
+    {
+      "id": "drive_wheel",
+      "title": "Drive wheel",
+      "source": "views/drive_wheel.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:eee2d73f0dd76a989a0f98dc29937e9ac43878043436a5fc07fc985de38d9a4a",
+      "parts": 1,
+      "triangles": 1280,
+      "artifacts": {
+        "mesh": {
+          "url": "drive_wheel/mesh.json",
+          "format": "kernel-json",
+          "bytes": 93934,
+          "sha256": "e224eda2017778a2a2aef9132fccc1cd56cf430b6056a9da3489298b1852732d"
+        },
+        "glb": {
+          "url": "drive_wheel/model.glb",
+          "bytes": 62328,
+          "sha256": "14b5c6643c734b443975286a640658e2bb57d5fd253f5b5acd14bc8bef5e51ac"
+        },
+        "dag": {
+          "url": "drive_wheel/dag.json",
+          "bytes": 19644,
+          "sha256": "abc0ebc597319ac59202170d851bb2b1a73553fbf601fdbc19d26c6314cc528e"
+        },
+        "thumbnail": {
+          "url": "drive_wheel/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 33076,
+          "sha256": "2d1eaf0398dbacf4ea19cd57f0657629eb5a6c46d10dc5b60cb16b7405d4e74c"
+        },
+        "step": {
+          "url": "drive_wheel/step.zip",
+          "files": 1,
+          "bytes": 3826,
+          "sha256": "09675f4ff907246ccc01839532cfab35d167ee22db2d2229d1e7d442ae8dbf52"
+        }
+      }
+    }
+  ]
+}
