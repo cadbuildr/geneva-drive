@@ -17,6 +17,7 @@ from cadbuildr.foundation import (
     Sketch,
     make_anchor,
 )
+from cadbuildr.stdlib.bearings import DeepGrooveBearing
 
 from geneva_drive.dimensions import (
     BEARING_BORE,
@@ -54,19 +55,17 @@ def _cylinder(part, diameter, z0, z1, center=(0.0, 0.0), cut=False):
     part.add_operation(Extrusion(circle, start=z0, end=z1, cut=cut))
 
 
-class Bearing626(Part):
+class Bearing626(DeepGrooveBearing):
     """A 626 deep-groove ball bearing (6 x 19 x 6 mm), bought, not printed.
 
     Anchors: ``bottom`` and ``top`` faces, on the axis, +Z up.
     """
 
     def __init__(self):
-        super().__init__()
-        _cylinder(self, BEARING_OD, 0, BEARING_WIDTH)
-        _cylinder(self, BEARING_BORE, 0, BEARING_WIDTH, cut=True)
+        super().__init__(model="626")
         self.paint("grey")
-        self.add_anchor(make_anchor("bottom"))
-        self.add_anchor(make_anchor("top", (0, 0, BEARING_WIDTH)))
+        # Preserve +Z-up bottom anchor orientation for existing flip=False joints.
+        self.anchor("bottom").frame.quaternion = [1.0, 0.0, 0.0, 0.0]
 
 
 class BasePlate(Part):

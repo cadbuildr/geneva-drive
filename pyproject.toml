@@ -6,7 +6,10 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "CADbuildr" }]
-dependencies = ["cadbuildr-foundation>=0.4.2,<0.5"]
+dependencies = [
+    "cadbuildr-foundation>=0.4.2,<0.5",
+    "cadbuildr-stdlib>=0.6.0,<0.7",
+]
 
 [project.optional-dependencies]
 test = ["pytest"]
@@ -24,6 +27,7 @@ logo = "logo.png"
 # Read by the in-browser runtime (micropip); mirrors [project].dependencies.
 [tool.cadbuildr.dependencies]
 cadbuildr-foundation = ">=0.4.2,<0.5"
+cadbuildr-stdlib = ">=0.6.0,<0.7"
 
 [tool.cadbuildr.hub]
 description = "A Geneva drive in Python CAD: one turn of the drive wheel moves the star a quarter turn, then holds it still."
