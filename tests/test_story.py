@@ -1,18 +1,44 @@
-"""The story's play keys follow the drive's own law, so the clip shows the pin in its slot."""
-import re
+"""The scene records the drive's own motion, so the clip shows the pin in its slot."""
+import math
+import runpy
 from pathlib import Path
 
+import pytest
+
+import cadbuildr.foundation
 from geneva_drive.kinematics import star_angle_deg
 
-STORY = Path(__file__).resolve().parents[1] / "cadbuildr" / "story.yaml"
-KEY = re.compile(r"drive_wheel: (-?[\d.]+), star_wheel: (-?[\d.]+)")
+SCENE = Path(__file__).resolve().parents[1] / "views" / "scene.py"
 
 
-def test_play_keys_follow_the_geneva_law():
-    keys = [(float(d), float(s)) for d, s in KEY.findall(STORY.read_text())]
-    assert 2 <= len(keys) <= 24
-    for drive, star in keys:
-        assert abs(star - star_angle_deg(drive)) < 0.01, (drive, star)
+@pytest.fixture
+def sent(monkeypatch):
+    """What the scene hands to show(): the design and its story."""
+    shown = {}
+    monkeypatch.setattr(
+        cadbuildr.foundation, "show", lambda design, story=None: shown.update(design=design, story=story)
+    )
+    scope = runpy.run_path(str(SCENE))
+    return {**shown, "start": scope["START_DEG"]}
+
+
+def turned_deg(pose):
+    """The turn about z of a recorded pose (4x4, column by column)."""
+    return math.degrees(math.atan2(pose[1], pose[0]))
+
+
+def test_the_recorded_turn_follows_the_geneva_law(sent):
+    story, start = sent["story"], sent["start"]
+    parts = story.tracks["turn"]["parts"]
+    star = next(poses for name, poses in parts.items() if "star" in name)
+    law = [star_angle_deg(start + 360 * i / (len(star) - 1)) - star_angle_deg(start) for i in range(len(star))]
+    for pose, expected in zip(star, law):
+        assert turned_deg(pose) == pytest.approx(expected, abs=1e-4)
     # One full turn of the drive moves the star exactly one slot.
-    assert abs(keys[-1][0] - keys[0][0] - 360) < 1e-6
-    assert abs(keys[-1][1] - keys[0][1] + 90) < 0.01
+    assert law[-1] == pytest.approx(-90)
+
+
+def test_only_the_wheels_move(sent):
+    parts = sent["story"].tracks["turn"]["parts"]
+    assert not [name for name in parts if "plate" in name or "bearing" in name]
+    assert [beat for beat in sent["story"].beats if beat.get("play", {}).get("track") == "turn"]
